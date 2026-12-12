@@ -1,0 +1,81 @@
+<script setup>
+import { computed, onMounted } from 'vue'
+import { storeToRefs } from 'pinia'
+import ButlerGreeting from '../../components/dashboard/ButlerGreeting.vue'
+import DailyOverview from '../../components/dashboard/DailyOverview.vue'
+import DashboardTaskList from '../../components/dashboard/DashboardTaskList.vue'
+import UpcomingResponsibilities from '../../components/dashboard/UpcomingResponsibilities.vue'
+import WeekCalendarPreview from '../../components/calendar/WeekCalendarPreview.vue'
+import { useWorkspaceStore } from '../../stores/workspaceStore'
+import { useWorkspaceClock } from '../../composables/useWorkspaceClock'
+import { useTaskStore } from '../../stores/taskStore'
+import {
+  browserTimezone,
+  summarize,
+  queryTasks,
+  taskBriefing,
+} from '../../services/productivityService'
+const { displayName, assistantName, avatar } = storeToRefs(useWorkspaceStore())
+const store = useTaskStore(),
+  now = useWorkspaceClock(),
+  timezone = browserTimezone()
+const stats = computed(() =>
+  store.error || store.loading ? null : summarize(store.tasks, now.value, timezone),
+)
+// GUARDRAIL: These are actual owned records. No mockup names/counts are fixtures in the UI.
+const visibleTasks = computed(() => queryTasks(store.tasks, {}, now.value).slice(0, 5))
+const upcoming = computed(() =>
+  queryTasks(
+    store.tasks.filter(
+      (task) =>
+        task.status !== 'completed' &&
+        task.due_at &&
+        Date.parse(task.due_at) >= now.value.getTime(),
+    ),
+  ).slice(0, 3),
+)
+onMounted(store.load)
+async function toggle(task) {
+  await store.mutate(
+    'save',
+    { ...task, progress_percentage: task.status === 'completed' ? 0 : 100 },
+    task.id,
+  )
+}
+</script>
+<template>
+  <div class="mockup-dashboard">
+    <p v-if="store.error" role="alert" class="form-error workspace-error">
+      {{ store.error }} <button @click="store.load">Retry</button>
+    </p>
+    <p v-if="store.loading" role="status" class="sr-only">Loading your workspace…</p>
+    <div class="dashboard-center">
+      <ButlerGreeting
+        :name="displayName"
+        :assistant-name="assistantName"
+        :avatar="avatar"
+        :now="now"
+        :timezone="timezone"
+        :briefing="
+          stats
+            ? taskBriefing(store.tasks, now, timezone)
+            : 'Your briefing will appear once your task data loads.'
+        "
+      /><DashboardTaskList
+        :tasks="visibleTasks"
+        :categories="store.categories"
+        :busy="store.loading"
+        :now="now"
+        :available="!!stats"
+        @toggle="toggle"
+      />
+    </div>
+    <aside class="dashboard-rail" aria-label="Overview, calendar and upcoming tasks">
+      <DailyOverview :now="now" :timezone="timezone" :stats="stats" /><WeekCalendarPreview
+        :tasks="stats ? store.tasks : []"
+        :now="now"
+        :timezone="timezone"
+      /><UpcomingResponsibilities :tasks="upcoming" :available="!!stats" />
+    </aside>
+  </div>
+</template>

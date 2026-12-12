@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 170" fill="none">
+  <title>Original BUTLR assistant placeholder</title>
+  <ellipse cx="75" cy="154" rx="53" ry="9" fill="#e3ddf4"/>
+  <path d="M28 148c0-36 16-55 47-55s47 19 47 55" fill="#35334c"/>
+  <path d="m57 99 18 40 18-40" fill="#fff"/>
+  <path d="m63 106 12 7 12-7v17l-12-7-12 7z" fill="#9985d1"/>
+  <rect x="42" y="31" width="66" height="70" rx="30" fill="#f1d6c7"/>
+  <path d="M41 64V44c0-24 20-31 35-31 24 0 36 13 36 35l-6 16-6-24c-14 9-29 8-39 1L47 65z" fill="#484054"/>
+  <path d="M57 68h9m18 0h9" stroke="#484054" stroke-width="3" stroke-linecap="round"/>
+  <path d="M67 83q8 7 16 0" stroke="#a96f70" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="52" cy="78" r="5" fill="#e8b6b2"/><circle cx="98" cy="78" r="5" fill="#e8b6b2"/>
+  <path d="M32 134h25v20H32z" fill="#fff"/><path d="M93 134h25v20H93z" fill="#fff"/>
+</svg>

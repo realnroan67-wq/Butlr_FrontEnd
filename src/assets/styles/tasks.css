@@ -1,0 +1,140 @@
+.task-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+  margin: 24px 0;
+}
+.task-row-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.task-row h2 {
+  overflow-wrap: anywhere;
+  font-size: 18px;
+}
+.task-description {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  margin: 12px 0;
+}
+.task-metadata {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  color: var(--color-muted);
+  font-size: 12px;
+  margin: 16px 0;
+}
+.priority-label {
+  text-transform: capitalize;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid currentColor;
+  border-radius: 12px;
+  padding: 3px 10px;
+}
+.priority-low {
+  color: var(--priority-low);
+}
+.priority-medium {
+  color: var(--priority-medium);
+}
+.priority-high {
+  color: var(--priority-high);
+}
+.priority-critical {
+  color: var(--priority-critical);
+}
+.completed-title {
+  text-decoration: line-through;
+  color: var(--color-muted);
+}
+.task-actions,
+.dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px;
+}
+.task-actions button,
+.task-recovery button,
+.storage-error button {
+  text-decoration: underline;
+  padding: 8px;
+  font-size: 13px;
+}
+.task-dialog {
+  margin: auto;
+  width: min(560px, calc(100vw - 32px));
+  max-height: 90dvh;
+  overflow-y: auto;
+  border: 0;
+  border-radius: var(--radius-card);
+  padding: 24px;
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+.task-dialog::backdrop {
+  background: rgb(29 23 48 / 40%);
+}
+.dialog-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+.dialog-heading button {
+  font-size: 24px;
+  min-width: 32px;
+}
+.task-form fieldset {
+  display: grid;
+  gap: 16px;
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+.task-form label {
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+}
+.task-form input,
+.task-form textarea,
+.task-form select {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #9993ac;
+  border-radius: 10px;
+  padding: 10px;
+  background: white;
+  color: var(--color-text);
+}
+.form-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.dialog-actions {
+  margin-top: 20px;
+}
+.task-notice {
+  color: var(--status-completed);
+  margin: 16px 0;
+}
+.task-recovery {
+  margin-top: 24px;
+}
+.task-recovery summary {
+  cursor: pointer;
+  font-size: 13px;
+}
+@media (max-width: 500px) {
+  .form-columns {
+    grid-template-columns: 1fr;
+  }
+}

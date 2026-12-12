@@ -1,0 +1,41 @@
+<script setup>
+import { computed } from 'vue'
+import ButlerAvatar from '../butler/ButlerAvatar.vue'
+import { greetingAt, foundationBriefing } from '../../services/briefingService'
+const props = defineProps({
+  briefing: { type: String, default: null },
+  name: { type: String, required: true },
+  assistantName: { type: String, required: true },
+  avatar: { type: String, default: null },
+  now: { type: Date, required: true },
+  timezone: { type: String, required: true },
+})
+const greeting = computed(() => greetingAt(props.now, props.timezone))
+</script>
+<template>
+  <section class="assistant-hero" aria-labelledby="greeting-title">
+    <div class="assistant-portrait">
+      <span class="portrait-halo" aria-hidden="true" /><ButlerAvatar
+        hero
+        :name="assistantName"
+        :src="avatar"
+      />
+    </div>
+    <div class="assistant-message">
+      <h1 id="greeting-title">
+        {{ greeting }}, <strong>{{ name }}.</strong>
+      </h1>
+      <p class="assistant-introduction">Your personal butler is here to assist you.</p>
+      <div class="briefing-bubble">
+        <v-icon icon="mdi-creation" size="24" aria-hidden="true" />
+        <p>{{ briefing ?? foundationBriefing(assistantName) }}</p>
+      </div>
+      <nav class="hero-actions" aria-label="Quick actions">
+        <RouterLink to="/tasks?new=1"><v-icon icon="mdi-plus" size="24" />Add task</RouterLink
+        ><RouterLink to="/calendar"
+          ><v-icon icon="mdi-calendar-blank-outline" size="21" />Plan my day</RouterLink
+        ><RouterLink to="/settings"><v-icon icon="mdi-creation" size="22" />Your butler</RouterLink>
+      </nav>
+    </div>
+  </section>
+</template>

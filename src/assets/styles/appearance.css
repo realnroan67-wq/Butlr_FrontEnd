@@ -1,0 +1,107 @@
+:root {
+  --color-input: #ffffff;
+  --color-on-primary: #ffffff;
+  --color-hero-text: #5d5772;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-background: #171722;
+  --color-surface: #222230;
+  --color-lavender: #332c49;
+  --color-primary: #baa8f3;
+  --color-primary-strong: #d2c1ff;
+  --color-text: #f0edf8;
+  --color-muted: #c1bacf;
+  --color-border: #494254;
+  --color-input: #292635;
+  --color-on-primary: #241b34;
+  --color-hero-text: #dfd5ed;
+  --priority-low: #8bd4ad;
+  --priority-medium: #e9ca78;
+  --priority-high: #ffb08b;
+  --priority-critical: #ffacba;
+  --status-completed: #8bd4ad;
+  --status-pending: #c1bacf;
+}
+.primary-button {
+  background: var(--color-primary-strong);
+  color: var(--color-on-primary);
+}
+.greeting-card p:not(.eyebrow) {
+  color: var(--color-hero-text);
+}
+.brand-mark {
+  background: var(--color-primary-strong);
+  color: var(--color-on-primary);
+}
+.auth-form input:not([type='checkbox']),
+.task-form input,
+.task-form textarea,
+.task-form select,
+.task-filters input,
+.task-filters select,
+.admin-filters input,
+.admin-filters select {
+  background: var(--color-input);
+  color: var(--color-text);
+  border-color: var(--color-muted);
+}
+.skip-link {
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+.settings-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 24px;
+}
+.settings-grid .task-form {
+  margin-top: 20px;
+}
+.settings-grid .butler-avatar {
+  margin-top: 16px;
+}
+.settings-data p {
+  margin: 16px 0;
+}
+.settings-data button {
+  display: block;
+  text-decoration: underline;
+  padding: 10px 0;
+  font-size: 14px;
+}
+.settings-data hr {
+  border: 0;
+  border-top: 1px solid var(--color-border);
+  margin: 24px 0;
+}
+.avatar-picker {
+  display: grid;
+  gap: 10px;
+}
+.avatar-picker button {
+  text-decoration: underline;
+  text-align: left;
+  font-size: 13px;
+}
+button,
+a,
+input,
+select,
+textarea {
+  scroll-margin-top: 110px;
+}
+@media (max-width: 900px) {
+  .settings-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
