@@ -7,6 +7,69 @@ import {
 } from '../src/repositories/httpRepositories'
 const response = (status, data) => ({ status, ok: status < 400, json: async () => data })
 describe('cookie HTTP boundary', () => {
+  it('bounds a stalled mutation without replaying it or accepting its late response', async () => {
+    vi.useFakeTimers()
+    try {
+      let signal
+      const fetchImpl = vi.fn((url, options) => {
+        signal = options.signal
+        return new Promise(() => {})
+      })
+      const client = createHttpClient({
+        fetchImpl,
+        cookie: () => 'XSRF-TOKEN=x',
+        requestTimeoutMs: 50,
+      })
+      const pending = client.request('/api/profile', { method: 'PATCH', body: { name: 'Saved?' } })
+      const assertion = expect(pending).rejects.toMatchObject({
+        code: 'request_timeout',
+        message: expect.stringContaining('may have been saved'),
+      })
+      await vi.advanceTimersByTimeAsync(50)
+      await assertion
+      expect(signal.aborted).toBe(true)
+      expect(fetchImpl).toHaveBeenCalledOnce()
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+  it('bounds response decoding as well as the initial fetch', async () => {
+    vi.useFakeTimers()
+    try {
+      const client = createHttpClient({
+        fetchImpl: async () => ({ status: 200, ok: true, json: () => new Promise(() => {}) }),
+        requestTimeoutMs: 50,
+      })
+      const assertion = expect(client.request('/api/tasks')).rejects.toMatchObject({
+        code: 'request_timeout',
+      })
+      await vi.advanceTimersByTimeAsync(50)
+      await assertion
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+  it('shares and releases a timed-out CSRF bootstrap without starting a mutation', async () => {
+    vi.useFakeTimers()
+    try {
+      const fetchImpl = vi.fn(() => new Promise(() => {}))
+      const client = createHttpClient({ fetchImpl, cookie: () => '', sessionTimeoutMs: 50 })
+      const first = expect(client.request('/login', { method: 'POST' })).rejects.toMatchObject({
+        code: 'request_timeout',
+      })
+      const second = expect(client.request('/login', { method: 'POST' })).rejects.toMatchObject({
+        code: 'request_timeout',
+      })
+      await vi.advanceTimersByTimeAsync(50)
+      await Promise.all([first, second])
+      expect(fetchImpl).toHaveBeenCalledOnce()
+      fetchImpl.mockResolvedValue(response(204))
+      await client.bootstrap()
+      expect(fetchImpl).toHaveBeenCalledTimes(2)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
   it('bootstraps CSRF and uses fresh rotated cookies on a single 419 retry', async () => {
     let cookie = '',
       mutations = 0

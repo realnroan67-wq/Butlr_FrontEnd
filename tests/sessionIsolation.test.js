@@ -30,6 +30,38 @@ beforeEach(() => {
   useAuthStore().user = { ...user }
 })
 describe('session response isolation', () => {
+  it('coalesces navigation checks, expires its cache and invalidates it across sessions', async () => {
+    const auth = useAuthStore(),
+      response = deferred()
+    authService.currentUser.mockReturnValue(response.promise)
+    const first = auth.ensureSession(),
+      second = auth.ensureSession()
+    expect(authService.currentUser).toHaveBeenCalledTimes(1)
+    response.resolve({ ...user })
+    await Promise.all([first, second])
+    await auth.ensureSession()
+    expect(authService.currentUser).toHaveBeenCalledTimes(1)
+    const clock = vi.spyOn(Date, 'now').mockReturnValue(Date.now() + 16000)
+    authService.currentUser.mockResolvedValue({ ...user })
+    await auth.ensureSession()
+    expect(authService.currentUser).toHaveBeenCalledTimes(2)
+    auth.user = null
+    authService.currentUser.mockResolvedValue(null)
+    await auth.ensureSession()
+    expect(auth.user).toBeNull()
+    expect(authService.currentUser).toHaveBeenCalledTimes(3)
+    clock.mockRestore()
+  })
+  it('does not repeat a failed session request during a redirect to sign-in', async () => {
+    const auth = useAuthStore()
+    authService.currentUser.mockRejectedValue(new Error('Server unavailable'))
+    await expect(auth.ensureSession()).rejects.toThrow('Server unavailable')
+    await expect(auth.ensureSession()).rejects.toThrow('Server unavailable')
+    expect(authService.currentUser).toHaveBeenCalledOnce()
+    authService.login.mockResolvedValue({ ...user })
+    await auth.run('login', {})
+    expect(await auth.ensureSession()).toEqual(user)
+  })
   it('does not restore an identity from a refresh completed after session expiration', async () => {
     const auth = useAuthStore(),
       response = deferred()

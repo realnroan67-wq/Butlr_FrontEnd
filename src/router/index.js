@@ -1,24 +1,26 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import DashboardLayout from '../layouts/DashboardLayout.vue'
-import DashboardView from '../views/user/DashboardView.vue'
-import ModulePlaceholder from '../views/ModulePlaceholder.vue'
-import NotFoundView from '../views/NotFoundView.vue'
-import AuthLayout from '../layouts/AuthLayout.vue'
-import AdminLayout from '../layouts/AdminLayout.vue'
 import { httpMode } from '../constants/persistence'
-import VerifyEmailView from '../views/auth/VerifyEmailView.vue'
-import AuthFormView from '../views/auth/AuthFormView.vue'
-import OnboardingView from '../views/auth/OnboardingView.vue'
 import { useAuthStore } from '../stores/authStore'
-import TasksView from '../views/user/TasksView.vue'
-import CategoriesView from '../views/user/CategoriesView.vue'
-import CalendarView from '../views/user/CalendarView.vue'
-import NotificationsView from '../views/user/NotificationsView.vue'
-import AdminDashboardView from '../views/admin/AdminDashboardView.vue'
-import AdminUsersView from '../views/admin/AdminUsersView.vue'
-import AdminProfileView from '../views/admin/AdminProfileView.vue'
-import SettingsView from '../views/user/SettingsView.vue'
-import AccessUnavailableView from '../views/AccessUnavailableView.vue'
+
+// Fetch each screen only when visited instead of blocking sign-in on dashboard/admin code.
+const DashboardLayout = () => import('../layouts/DashboardLayout.vue')
+const DashboardView = () => import('../views/user/DashboardView.vue')
+const ModulePlaceholder = () => import('../views/ModulePlaceholder.vue')
+const NotFoundView = () => import('../views/NotFoundView.vue')
+const AuthLayout = () => import('../layouts/AuthLayout.vue')
+const AdminLayout = () => import('../layouts/AdminLayout.vue')
+const VerifyEmailView = () => import('../views/auth/VerifyEmailView.vue')
+const AuthFormView = () => import('../views/auth/AuthFormView.vue')
+const OnboardingView = () => import('../views/auth/OnboardingView.vue')
+const TasksView = () => import('../views/user/TasksView.vue')
+const CategoriesView = () => import('../views/user/CategoriesView.vue')
+const CalendarView = () => import('../views/user/CalendarView.vue')
+const NotificationsView = () => import('../views/user/NotificationsView.vue')
+const AdminDashboardView = () => import('../views/admin/AdminDashboardView.vue')
+const AdminUsersView = () => import('../views/admin/AdminUsersView.vue')
+const AdminProfileView = () => import('../views/admin/AdminProfileView.vue')
+const SettingsView = () => import('../views/user/SettingsView.vue')
+const AccessUnavailableView = () => import('../views/AccessUnavailableView.vue')
 
 // SECURITY: Guards guide navigation; Laravel independently authorizes every HTTP operation.
 export const routes = [
@@ -99,7 +101,8 @@ export const router = createRouter({ history: createWebHistory(), routes })
 export async function authGuard(to) {
   const auth = useAuthStore()
   try {
-    await auth.run('currentUser')
+    if (httpMode) await auth.ensureSession()
+    else await auth.run('currentUser')
   } catch {
     return to.meta.requiresAuth ? '/login' : true
   }
