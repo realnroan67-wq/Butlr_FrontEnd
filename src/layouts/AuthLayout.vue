@@ -1,6 +1,7 @@
 <script setup>
 import { httpMode } from '../constants/persistence'
 import ButlerAvatar from '../components/butler/ButlerAvatar.vue'
+const isDevelopment = import.meta.env.DEV
 </script>
 <template>
   <a class="skip-link" href="#auth-content">Skip to form</a>
@@ -12,8 +13,10 @@ import ButlerAvatar from '../components/butler/ButlerAvatar.vue'
     </section>
     <section id="auth-content" class="surface auth-panel" tabindex="-1">
       <p v-if="httpMode" class="demo-notice">
-        Local development · Server authentication. Email links are recorded in the private server
-        log until email delivery is configured.
+        Use an email address you can access for verification and password recovery.
+        <span v-if="isDevelopment"
+          >Development environment: email delivery depends on the configured mail provider.</span
+        >
       </p>
       <p v-else class="demo-notice">
         Development only · Mock authentication. Use fictional information. No passwords are saved;

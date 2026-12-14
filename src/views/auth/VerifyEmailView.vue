@@ -11,7 +11,7 @@ async function resend() {
   busy.value = true
   try {
     await auth.run('requestVerification')
-    message.value = 'Verification link requested. Check your email when delivery is configured.'
+    message.value = 'Verification link requested. Check your inbox and spam folder.'
   } catch {
     /* Provider error shown below. */
   } finally {
