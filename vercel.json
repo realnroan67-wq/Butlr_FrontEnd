@@ -6,7 +6,7 @@
   "rewrites": [
     {
       "source": "/backend/:path*",
-      "destination": "https://butlr-api.onrender.com/:path*"
+      "destination": "https://butlr-api-68tu.onrender.com/:path*"
     },
     {
       "source": "/(.*)",
