@@ -1,4 +1,6 @@
 <script setup>
+import ActionButton from '../../components/common/ActionButton.vue'
+
 import { computed, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { useTaskStore } from '../../stores/taskStore'
@@ -52,7 +54,7 @@ function today() {
     Deadlines in {{ timezone }} · All scheduled tasks, including completed tasks.
   </p>
   <p v-if="store.error" role="alert" class="form-error">
-    {{ store.error }} <button @click="store.load">Retry</button>
+    {{ store.error }} <ActionButton @click="store.load">Retry</ActionButton>
   </p>
   <p v-else-if="store.loading" role="status">Loading calendar…</p>
   <template v-else

@@ -1,4 +1,6 @@
 <script setup>
+import ActionButton from '../../components/common/ActionButton.vue'
+
 import { httpMode } from '../../constants/persistence'
 import { computed, onMounted } from 'vue'
 import { useAdminStore } from '../../stores/adminStore'
@@ -15,7 +17,7 @@ onMounted(() => store.run())
       </p>
       <h1>Platform overview</h1>
     </div>
-    <button :disabled="store.loading" @click="store.run()">Refresh</button>
+    <ActionButton :disabled="store.loading" @click="store.run()">Refresh</ActionButton>
   </div>
   <p v-if="store.error" role="alert" class="form-error">{{ store.error }}</p>
   <p v-if="store.loading" role="status">Loading account overview…</p>

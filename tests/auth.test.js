@@ -95,7 +95,12 @@ describe('mock authentication', () => {
   })
   it('persists onboarding using only permitted profile fields', async () => {
     await repository.register(input)
-    await repository.updateProfile({ name: 'Alex', assistant_name: 'Alfred', role: 'admin' })
+    await repository.updateProfile({
+      name: 'Alex',
+      assistant_name: 'Alfred',
+      role: 'admin',
+      onboarding_completed: true,
+    })
     const user = await repository.currentUser()
     expect(user.name).toBe('Alex')
     expect(user.role).toBe('user')

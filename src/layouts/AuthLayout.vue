@@ -8,7 +8,7 @@ const isDevelopment = import.meta.env.DEV
 </script>
 <template>
   <a class="skip-link" href="#auth-content">Skip to form</a>
-  <main class="auth-shell">
+  <main class="auth-shell" :class="{ 'auth-personalization': route.path === '/onboarding' }">
     <section class="auth-welcome">
       <BrandLogo />
       <div class="auth-portrait"><ButlerAvatar hero optimized /></div>

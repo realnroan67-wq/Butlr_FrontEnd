@@ -1,4 +1,6 @@
 <script setup>
+import ActionButton from '../common/ActionButton.vue'
+
 defineProps({
   users: { type: Array, required: true },
   actorId: { type: String, required: true },
@@ -40,14 +42,14 @@ defineEmits(['change-status'])
           </td>
           <td>
             <span v-if="user.id === actorId" class="widget-note">Your account · Protected</span
-            ><button
+            ><ActionButton
               v-else
               :disabled="busy"
               :aria-label="`${user.account_status === 'active' ? 'Suspend' : 'Reactivate'} ${user.email}`"
               @click="$emit('change-status', user)"
             >
               {{ user.account_status === 'active' ? 'Suspend' : 'Reactivate' }}
-            </button>
+            </ActionButton>
           </td>
         </tr>
         <tr v-if="!users.length">

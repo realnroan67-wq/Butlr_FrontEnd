@@ -1,4 +1,6 @@
 <script setup>
+import ActionButton from '../components/common/ActionButton.vue'
+
 import BrandLogo from '../components/layout/BrandLogo.vue'
 import { useAuthStore } from '../stores/authStore'
 import { useRouter } from 'vue-router'
@@ -21,7 +23,7 @@ async function logout() {
       <RouterLink to="/admin/dashboard">Overview</RouterLink
       ><RouterLink to="/admin/users">Accounts</RouterLink
       ><RouterLink to="/admin/profile">Your profile</RouterLink
-      ><button :disabled="auth.loading" @click="logout">Sign out</button>
+      ><ActionButton :disabled="auth.loading" @click="logout">Sign out</ActionButton>
     </nav>
   </header>
   <main id="admin-content" class="admin-main" tabindex="-1">

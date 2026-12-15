@@ -141,13 +141,6 @@ export async function authGuard(to) {
     return '/verify-email'
   if (to.meta.guest && user) return httpMode && !user.email_verified_at ? '/verify-email' : home
   if (to.meta.role && user?.role !== to.meta.role) return '/unauthorized'
-  if (
-    user?.role === 'user' &&
-    !user.onboarding_completed &&
-    to.meta.requiresAuth &&
-    !['/onboarding', '/verify-email'].includes(to.path)
-  )
-    return '/onboarding'
   return true
 }
 // Backend policies remain authoritative.

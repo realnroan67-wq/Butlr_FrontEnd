@@ -1,36 +1,46 @@
 <script setup>
-import { ref } from 'vue'
+import ActionButton from '../../components/common/ActionButton.vue'
+
+import { ref, watch } from 'vue'
 import { useAuthStore } from '../../stores/authStore'
 import { useTaskStore } from '../../stores/taskStore'
-import ButlerAvatar from '../../components/butler/ButlerAvatar.vue'
-import AvatarPicker from '../../components/butler/AvatarPicker.vue'
+import PersonalizationEditor from '../../components/butler/PersonalizationEditor.vue'
+import { preferenceSnapshot } from '../../services/personalizationService'
 import ModalDialog from '../../components/common/ModalDialog.vue'
 const auth = useAuthStore(),
   tasks = useTaskStore(),
   name = ref(auth.user?.name || ''),
-  assistant = ref(auth.user?.assistant_name || 'Butler'),
-  avatar = ref(auth.user?.avatar_reference || null),
-  theme = ref(auth.user?.theme || 'light'),
-  imageBusy = ref(false),
+  preferences = ref(preferenceSnapshot(auth.user || {})),
   saving = ref(false),
   notice = ref(''),
   error = ref(''),
   confirmReset = ref(false)
+watch(
+  () => auth.user?.id,
+  () => {
+    if (auth.user) cancel()
+  },
+)
 const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'
+function cancel() {
+  name.value = auth.user.name
+  preferences.value = preferenceSnapshot(auth.user)
+  error.value = ''
+  notice.value = ''
+}
 function openReset() {
   error.value = ''
   confirmReset.value = true
 }
 async function save() {
+  if (saving.value) return
   notice.value = ''
   error.value = ''
   saving.value = true
   try {
     await auth.run('updateProfile', {
       name: name.value,
-      assistant_name: assistant.value,
-      avatar_reference: avatar.value,
-      theme: theme.value,
+      ...preferences.value,
     })
     notice.value = 'Your preferences are saved.'
   } catch (err) {
@@ -78,29 +88,22 @@ async function reset() {
   </div>
   <p v-if="notice" role="status" class="task-notice">{{ notice }}</p>
   <p v-if="error && !confirmReset" role="alert" class="form-error">{{ error }}</p>
-  <div class="settings-grid">
+  <div class="settings-grid personalization-settings">
     <section class="surface">
       <h2>Profile and personal assistant</h2>
-      <ButlerAvatar hero optimized :name="assistant" :src="avatar" />
       <form class="task-form" @submit.prevent="save">
         <fieldset :disabled="saving">
           <label>Display name<input v-model="name" required maxlength="100" /></label>
           <p class="widget-note">{{ auth.user?.email }} · Email is read-only here.</p>
-          <label>Assistant name<input v-model="assistant" required maxlength="60" /></label
-          ><AvatarPicker v-model="avatar" :disabled="saving" @busy="imageBusy = $event" /><label
-            >Appearance<select v-model="theme">
-              <option value="light">Light</option>
-              <option value="dark">Dark</option>
-              <option value="system">Use system appearance</option>
-            </select></label
-          >
+          <PersonalizationEditor v-model="preferences" />
           <p class="widget-note">
             Timezone: {{ timezone }} (from your browser). Deadlines use this timezone throughout the
             app.
           </p>
-          <button class="primary-button" :disabled="saving || imageBusy">
+          <ActionButton :loading="saving" class="primary-button" :disabled="saving">
             {{ saving ? 'Saving…' : 'Save preferences' }}
-          </button>
+          </ActionButton>
+          <ActionButton type="button" @click="cancel">Cancel changes</ActionButton>
         </fieldset>
       </form>
     </section>
@@ -111,16 +114,16 @@ async function reset() {
         notification read history, then restores starter categories.
       </p>
       <p class="widget-note">
-        Your account, assistant image, appearance and administrator audit history are preserved. No
-        other account is changed.
+        Your account, assistant selections, appearance and administrator audit history are
+        preserved. No other account is changed.
       </p>
-      <button :disabled="saving" @click="backup">Export task backup</button
-      ><button :disabled="saving" @click="openReset">Reset task workspace</button>
+      <ActionButton :disabled="saving" @click="backup">Export task backup</ActionButton
+      ><ActionButton :disabled="saving" @click="openReset">Reset task workspace</ActionButton>
       <hr />
       <h2>About this preview</h2>
       <p class="widget-note">
-        This is a local development environment. No AI, external integrations, email delivery or
-        background notifications are connected.
+        Conversational AI and external integrations are planned. Daily briefings are deterministic;
+        notifications appear while BUTLR is open.
       </p>
     </section>
   </div>
@@ -135,10 +138,11 @@ async function reset() {
     </p>
     <p v-if="error" role="alert" class="form-error">{{ error }}</p>
     <div class="dialog-actions">
-      <button autofocus :disabled="saving" @click="confirmReset = false">Keep workspace</button
-      ><button class="primary-button" :disabled="saving" @click="reset">
+      <ActionButton autofocus :disabled="saving" @click="confirmReset = false"
+        >Keep workspace</ActionButton
+      ><ActionButton :loading="saving" class="primary-button" :disabled="saving" @click="reset">
         Reset my task workspace
-      </button>
+      </ActionButton>
     </div></ModalDialog
   >
 </template>

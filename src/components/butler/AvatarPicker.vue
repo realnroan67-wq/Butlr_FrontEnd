@@ -1,4 +1,6 @@
 <script setup>
+import ActionButton from '../common/ActionButton.vue'
+
 import { onUnmounted, ref } from 'vue'
 import { readAvatarFile } from '../../services/avatarService'
 defineProps({
@@ -49,9 +51,9 @@ async function select(event) {
     <p id="avatar-help" class="widget-note">
       JPEG, PNG or WebP · Up to 1 MiB · Maximum 4096 × 4096 pixels. Saved with your profile.
     </p>
-    <button type="button" :disabled="disabled || busy" @click="original">
+    <ActionButton type="button" :disabled="disabled || busy" @click="original">
       Use original avatar
-    </button>
+    </ActionButton>
     <p v-if="busy" role="status">Checking image…</p>
     <p v-if="error" role="alert" class="form-error">{{ error }}</p>
   </div>

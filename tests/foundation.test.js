@@ -11,7 +11,7 @@ describe('foundation contracts', () => {
   it('keeps the replaceable assistant asset accessible', () => {
     const wrapper = mount(ButlerAvatar, { props: { name: 'Alfred' } })
     expect(wrapper.get('img').attributes('alt')).toBe('Alfred, your personal assistant')
-    expect(wrapper.get('img').attributes('src')).toBe('/images/butler.svg')
+    expect(wrapper.get('img').attributes('src')).toBe('/images/butler-marketing.webp')
   })
   it('does not invent an authenticated user in the preview', () => {
     setActivePinia(createPinia())

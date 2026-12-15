@@ -1,4 +1,6 @@
 <script setup>
+import ActionButton from '../common/ActionButton.vue'
+
 import { reactive, ref } from 'vue'
 import { fromLocalInput, toLocalInput, priorities } from '../../services/taskService'
 const props = defineProps({
@@ -78,8 +80,10 @@ function submit() {
       </p>
       <p v-if="dateError || error" role="alert" class="form-error">{{ dateError || error }}</p>
       <div class="dialog-actions">
-        <button type="button" @click="emit('cancel')">Cancel</button
-        ><button class="primary-button">{{ busy ? 'Saving…' : 'Save task' }}</button>
+        <ActionButton type="button" @click="emit('cancel')">Cancel</ActionButton
+        ><ActionButton :loading="busy" class="primary-button">{{
+          busy ? 'Saving…' : 'Save task'
+        }}</ActionButton>
       </div>
     </fieldset>
   </form>

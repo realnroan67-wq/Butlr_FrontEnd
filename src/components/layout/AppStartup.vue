@@ -1,4 +1,6 @@
 <script setup>
+import ActionButton from '../common/ActionButton.vue'
+
 defineProps({ error: { type: String, default: '' } })
 function reload() {
   window.location.reload()
@@ -10,7 +12,7 @@ function reload() {
     <h1>{{ error ? 'Connection interrupted' : 'Opening your workspace…' }}</h1>
     <p v-if="error" role="alert">{{ error }}</p>
     <p v-else>Connecting securely. The server may take a moment to wake up.</p>
-    <button v-if="error" class="primary-button" @click="reload">Reload</button>
+    <ActionButton v-if="error" class="primary-button" @click="reload">Reload</ActionButton>
   </main>
 </template>
 <style scoped>

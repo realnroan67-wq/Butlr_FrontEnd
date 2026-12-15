@@ -1,4 +1,6 @@
 <script setup>
+import ActionButton from '../../components/common/ActionButton.vue'
+
 import { computed, onMounted, reactive, ref } from 'vue'
 import { useAdminStore } from '../../stores/adminStore'
 import { useAuthStore } from '../../stores/authStore'
@@ -38,7 +40,7 @@ const accountName = (id) => store.users.find((u) => u.id === id)?.name || 'Unava
       <p class="eyebrow">ACCESS MANAGEMENT</p>
       <h1>Registered accounts</h1>
     </div>
-    <button :disabled="store.loading" @click="store.run()">Refresh accounts</button>
+    <ActionButton :disabled="store.loading" @click="store.run()">Refresh accounts</ActionButton>
   </div>
   <form class="admin-filters" @submit.prevent>
     <label
@@ -58,9 +60,12 @@ const accountName = (id) => store.users.find((u) => u.id === id)?.name || 'Unava
         <option value="user">Ordinary user</option>
         <option value="admin">Administrator</option>
       </select></label
-    ><button type="button" @click="Object.assign(filters, { search: '', status: '', role: '' })">
+    ><ActionButton
+      type="button"
+      @click="Object.assign(filters, { search: '', status: '', role: '' })"
+    >
       Clear filters
-    </button>
+    </ActionButton>
   </form>
   <p v-if="notice" role="status" class="task-notice">{{ notice }}</p>
   <p v-if="store.error && !selected" role="alert" class="form-error">
@@ -101,10 +106,16 @@ const accountName = (id) => store.users.find((u) => u.id === id)?.name || 'Unava
     <p v-else>Reactivation permits a new sign-in. Previous sessions remain invalid.</p>
     <p v-if="store.error" role="alert" class="form-error">{{ store.error }}</p>
     <div class="dialog-actions">
-      <button autofocus :disabled="store.loading" @click="selected = null">Cancel</button
-      ><button class="primary-button" :disabled="store.loading" @click="confirm">
+      <ActionButton autofocus :disabled="store.loading" @click="selected = null"
+        >Cancel</ActionButton
+      ><ActionButton
+        :loading="store.loading"
+        class="primary-button"
+        :disabled="store.loading"
+        @click="confirm"
+      >
         {{ selected.account_status === 'active' ? 'Suspend account' : 'Reactivate account' }}
-      </button>
+      </ActionButton>
     </div></ModalDialog
   >
 </template>

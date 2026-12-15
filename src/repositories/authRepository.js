@@ -1,6 +1,6 @@
 import { httpMode } from '../constants/persistence'
 import { createHttpAuthRepository } from './httpRepositories'
-import { validateAvatarReference } from '../services/avatarService'
+import { preferenceDefaults, validatePreferencePatch } from '../services/personalizationService'
 // SECURITY: Development simulation only. Passwords are validated for form UX but
 // never stored or checked against a credential database. Any valid demo password works.
 export const DEMO_PASSWORD = 'DemoOnly123!'
@@ -229,8 +229,7 @@ export function createAuthRepository(local, session, now = Date.now) {
         role: 'user',
         account_status: 'active',
         onboarding_completed: false,
-        assistant_name: 'Butler',
-        avatar_reference: null,
+        ...preferenceDefaults,
         created_at: new Date(now()).toISOString(),
         updated_at: new Date(now()).toISOString(),
       }
@@ -250,18 +249,15 @@ export function createAuthRepository(local, session, now = Date.now) {
       if (current.role !== 'user')
         fail('Personal assistant settings require an ordinary demo account.')
       const name = input.name?.trim()
-      const assistant = input.assistant_name?.trim() || 'Butler'
-      if (!name || name.length > 100 || assistant.length > 60)
-        fail('Use a display name of 1–100 characters and assistant name of 1–60 characters.')
+      if (!name || name.length > 100) fail('Use a display name of 1–100 characters.')
+      const patch = validatePreferencePatch(input)
       const user = {
         ...current,
+        ...patch,
         name,
-        assistant_name: assistant,
-        avatar_reference: validateAvatarReference(input.avatar_reference ?? null),
-        theme: input.theme ?? current.theme ?? 'light',
-        onboarding_completed: true,
+        onboarding_completed: input.onboarding_completed ?? current.onboarding_completed,
       }
-      if (!['light', 'dark', 'system'].includes(user.theme)) fail('Choose a valid appearance.')
+      if (typeof user.onboarding_completed !== 'boolean') fail('Choose a valid onboarding state.')
       save(read().map((u) => (u.id === user.id ? user : u)))
       return user
     },

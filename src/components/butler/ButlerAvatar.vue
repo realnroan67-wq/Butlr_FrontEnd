@@ -1,46 +1,36 @@
 <script setup>
 import { computed, ref, watch } from 'vue'
-import { validateAvatarReference } from '../../services/avatarService'
+import { assistantPreset } from '../../constants/assistantPresets'
 const props = defineProps({
-  name: { type: String, default: 'Butler' },
+  name: { type: String, default: 'Sebastian' },
+  preset: { type: String, default: 'sebastian' },
   src: { type: String, default: null },
-  hero: { type: Boolean, default: false },
-  optimized: { type: Boolean, default: false },
+  hero: Boolean,
+  optimized: Boolean,
 })
-const failed = ref(false)
+const failed = ref(0)
 watch(
-  () => props.src,
+  () => props.preset,
   () => {
-    failed.value = false
+    failed.value = 0
   },
 )
-const fallbackAvatar = '/images/butler.svg'
-// SECURITY: Uploaded avatars are local raster data only; never load a remote URL
-// from editable demo metadata. The trusted bundled SVG remains the fallback.
-const source = computed(() => {
-  if (failed.value) return fallbackAvatar
-  const original = props.hero
-    ? props.optimized
+// SECURITY: Legacy src is intentionally ignored. Only the preset registry can select an asset.
+const source = computed(() =>
+  failed.value > 1
+    ? '/images/butler.svg'
+    : failed.value
       ? '/images/butler-marketing.webp'
-      : '/images/butler-hero-v2.png'
-    : fallbackAvatar
-  if (!props.src) return original
-  try {
-    return validateAvatarReference(props.src)
-  } catch {
-    return original
-  }
-})
+      : assistantPreset(props.preset).image,
+)
 </script>
-
 <template>
-  <!-- ARCHITECTURE: Bundled illustration and SVG fallback stay independent of dashboard content. -->
   <img
     class="butler-avatar"
     :src="source"
     :alt="`${name}, your personal assistant`"
-    width="150"
-    height="170"
-    @error="failed = true"
+    width="512"
+    height="768"
+    @error="failed = Math.min(failed + 1, 2)"
   />
 </template>

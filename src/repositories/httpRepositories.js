@@ -1,3 +1,4 @@
+import { validatePreferencePatch } from '../services/personalizationService'
 import { httpClient } from '../services/http/client'
 export function createHttpAuthRepository(client = httpClient) {
   let user = null
@@ -40,14 +41,13 @@ export function createHttpAuthRepository(client = httpClient) {
       await client.request('/logout', { method: 'POST' })
       user = null
     },
-    updateProfile: (input) =>
+    updateProfile: async (input) =>
       client
         .request('/api/profile', {
           method: 'PATCH',
           body: {
             ...input,
-            assistant_name: input.assistant_name?.trim() || 'Butler',
-            onboarding_completed: true,
+            ...validatePreferencePatch(input),
           },
         })
         .then(unwrap),

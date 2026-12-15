@@ -1,4 +1,6 @@
 <script setup>
+import ActionButton from '../common/ActionButton.vue'
+
 import { computed } from 'vue'
 import { monthCells, dayKey } from '../../services/productivityService'
 const props = defineProps({
@@ -30,10 +32,12 @@ const counts = computed(() => {
 <template>
   <section class="surface month-calendar">
     <div class="calendar-toolbar">
-      <button v-if="!compact" aria-label="Previous month" @click="$emit('previous')">‹</button>
+      <ActionButton v-if="!compact" aria-label="Previous month" @click="$emit('previous')"
+        >‹</ActionButton
+      >
       <h2 aria-live="polite">{{ monthLabel }}</h2>
-      <button v-if="!compact" aria-label="Next month" @click="$emit('next')">›</button
-      ><button v-if="!compact" @click="$emit('today')">Today</button>
+      <ActionButton v-if="!compact" aria-label="Next month" @click="$emit('next')">›</ActionButton
+      ><ActionButton v-if="!compact" @click="$emit('today')">Today</ActionButton>
     </div>
     <div class="calendar-grid">
       <span
@@ -41,7 +45,7 @@ const counts = computed(() => {
         :key="day"
         class="weekday"
         >{{ day }}</span><template v-for="(key, index) in cells" :key="key || `blank-${index}`"
-        ><button
+        ><ActionButton
           v-if="key"
           :class="{ selected: key === selected, today: key === dayKey(now, timezone) }"
           :aria-pressed="key === selected"
@@ -51,7 +55,7 @@ const counts = computed(() => {
         >
           <span>{{ Number(key.slice(-2)) }}</span><small v-if="counts[key]"
             >{{ counts[key] }}<span class="calendar-task-word"> tasks</span></small
-          ></button
+          ></ActionButton
         ><span v-else
       /></template>
     </div>

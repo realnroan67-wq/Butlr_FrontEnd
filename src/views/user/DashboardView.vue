@@ -1,4 +1,6 @@
 <script setup>
+import ActionButton from '../../components/common/ActionButton.vue'
+
 import { computed, onMounted } from 'vue'
 import { storeToRefs } from 'pinia'
 import ButlerGreeting from '../../components/dashboard/ButlerGreeting.vue'
@@ -15,7 +17,7 @@ import {
   queryTasks,
   taskBriefing,
 } from '../../services/productivityService'
-const { displayName, assistantName, avatar } = storeToRefs(useWorkspaceStore())
+const { displayName, assistantName, assistantPreset, avatar } = storeToRefs(useWorkspaceStore())
 const store = useTaskStore(),
   now = useWorkspaceClock(),
   timezone = browserTimezone()
@@ -46,13 +48,14 @@ async function toggle(task) {
 <template>
   <div class="mockup-dashboard">
     <p v-if="store.error" role="alert" class="form-error workspace-error">
-      {{ store.error }} <button @click="store.load">Retry</button>
+      {{ store.error }} <ActionButton @click="store.load">Retry</ActionButton>
     </p>
     <p v-if="store.loading" role="status" class="sr-only">Loading your workspace…</p>
     <div class="dashboard-center">
       <ButlerGreeting
         :name="displayName"
         :assistant-name="assistantName"
+        :preset="assistantPreset"
         :avatar="avatar"
         :now="now"
         :timezone="timezone"

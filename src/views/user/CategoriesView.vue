@@ -1,4 +1,6 @@
 <script setup>
+import ActionButton from '../../components/common/ActionButton.vue'
+
 import { onMounted, ref } from 'vue'
 import { useTaskStore } from '../../stores/taskStore'
 import ModalDialog from '../../components/common/ModalDialog.vue'
@@ -32,10 +34,16 @@ async function remove() {
       <p class="eyebrow">A PLACE FOR EVERYTHING</p>
       <h1>Categories</h1>
     </div>
-    <button class="primary-button" :disabled="store.loading" @click="open()">New category</button>
+    <ActionButton
+      :loading="store.loading"
+      class="primary-button"
+      :disabled="store.loading"
+      @click="open()"
+      >New category</ActionButton
+    >
   </div>
   <p v-if="store.error && !editing && !deletion" role="alert" class="form-error">
-    {{ store.error }} <button @click="store.load">Retry</button>
+    {{ store.error }} <ActionButton @click="store.load">Retry</ActionButton>
   </p>
   <p v-if="store.loading" role="status">Working…</p>
   <div v-else class="category-grid">
@@ -54,10 +62,11 @@ async function remove() {
         >View tasks</RouterLink
       >
       <div class="task-actions">
-        <button :aria-label="`Edit ${category.name}`" @click="open(category)">Edit</button
-        ><button :aria-label="`Delete ${category.name}`" @click="deletion = category">
+        <ActionButton :aria-label="`Edit ${category.name}`" @click="open(category)"
+          >Edit</ActionButton
+        ><ActionButton :aria-label="`Delete ${category.name}`" @click="deletion = category">
           Delete
-        </button>
+        </ActionButton>
       </div>
     </section>
   </div>
@@ -75,8 +84,10 @@ async function remove() {
         ><label>Color<input v-model="color" type="color" /></label>
         <p v-if="store.error" role="alert" class="form-error">{{ store.error }}</p>
         <div class="dialog-actions">
-          <button type="button" @click="editing = false">Cancel</button
-          ><button class="primary-button">Save category</button>
+          <ActionButton type="button" @click="editing = false">Cancel</ActionButton
+          ><ActionButton :loading="store.loading" class="primary-button"
+            >Save category</ActionButton
+          >
         </div>
       </fieldset>
     </form></ModalDialog
@@ -92,10 +103,16 @@ async function remove() {
     </p>
     <p v-if="store.error" role="alert" class="form-error">{{ store.error }}</p>
     <div class="dialog-actions">
-      <button autofocus :disabled="store.loading" @click="deletion = null">Keep category</button
-      ><button class="primary-button" :disabled="store.loading" @click="remove">
+      <ActionButton autofocus :disabled="store.loading" @click="deletion = null"
+        >Keep category</ActionButton
+      ><ActionButton
+        :loading="store.loading"
+        class="primary-button"
+        :disabled="store.loading"
+        @click="remove"
+      >
         Delete category
-      </button>
+      </ActionButton>
     </div></ModalDialog
   >
 </template>

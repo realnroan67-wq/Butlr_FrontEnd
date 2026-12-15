@@ -239,8 +239,8 @@ describe('repository integration', () => {
       role: 'admin',
     })
     expect(request.mock.lastCall[1].body).not.toHaveProperty('role')
-    await repo.updateProfile({ name: 'A', assistant_name: '  ' })
-    expect(request.mock.lastCall[1].body.assistant_name).toBe('Butler')
+    await repo.updateProfile({ name: 'A', dashboard_background: 'midnight_city' })
+    expect(request.mock.lastCall[1].body).not.toHaveProperty('assistant_name')
     request.mockRejectedValueOnce({ status: 401 })
     expect(await repo.currentUser()).toBeNull()
     request.mockRejectedValueOnce(new Error('offline'))

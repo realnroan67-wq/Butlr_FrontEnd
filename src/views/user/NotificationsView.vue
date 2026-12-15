@@ -1,4 +1,6 @@
 <script setup>
+import ActionButton from '../../components/common/ActionButton.vue'
+
 import { computed, onMounted } from 'vue'
 import { useTaskStore } from '../../stores/taskStore'
 import { useWorkspaceClock } from '../../composables/useWorkspaceClock'
@@ -20,7 +22,7 @@ onMounted(store.load)
     or closed-browser delivery.
   </p>
   <p v-if="store.error" role="alert" class="form-error">
-    {{ store.error }} <button @click="store.load">Retry</button>
+    {{ store.error }} <ActionButton @click="store.load">Retry</ActionButton>
   </p>
   <p v-if="store.loading" role="status">Working…</p>
   <ul v-else class="task-list">
@@ -34,14 +36,14 @@ onMounted(store.load)
         >Open task</RouterLink
       >
       <div class="task-actions">
-        <button
+        <ActionButton
           :disabled="store.loading"
           @click="
             store.mutate('markNotification', notice.key, !store.notificationReads[notice.key])
           "
         >
           {{ store.notificationReads[notice.key] ? 'Mark unread' : 'Mark read' }}
-        </button>
+        </ActionButton>
       </div>
     </li>
   </ul>

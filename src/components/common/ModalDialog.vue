@@ -1,4 +1,6 @@
 <script setup>
+import ActionButton from './ActionButton.vue'
+
 import { onMounted, onUnmounted, ref } from 'vue'
 defineProps({ title: { type: String, required: true }, busy: { type: Boolean, default: false } })
 const emit = defineEmits(['close'])
@@ -48,9 +50,9 @@ onUnmounted(() => {
   >
     <header class="dialog-heading">
       <h2 id="dialog-title">{{ title }}</h2>
-      <button type="button" :disabled="busy" aria-label="Close dialog" @click="emit('close')">
+      <ActionButton type="button" :disabled="busy" aria-label="Close dialog" @click="emit('close')">
         ×
-      </button>
+      </ActionButton>
     </header>
     <slot />
   </dialog>

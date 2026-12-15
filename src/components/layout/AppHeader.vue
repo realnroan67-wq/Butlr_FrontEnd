@@ -1,4 +1,6 @@
 <script setup>
+import ActionButton from '../common/ActionButton.vue'
+
 // ARCHITECTURE: Header search delegates to the existing task query route.
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -44,7 +46,7 @@ onUnmounted(() => window.removeEventListener('keydown', shortcut))
 </script>
 <template>
   <header class="app-header workspace-header">
-    <button
+    <ActionButton
       id="navigation-toggle"
       class="menu-toggle icon-button"
       aria-label="Toggle navigation"
@@ -52,11 +54,11 @@ onUnmounted(() => window.removeEventListener('keydown', shortcut))
       :aria-expanded="menuOpen"
       @click="$emit('toggle-menu')"
     >
-      <v-icon icon="mdi-menu" /></button
+      <v-icon icon="mdi-menu" /></ActionButton
     ><span class="sr-only">{{ title }}</span>
     <form class="workspace-search" role="search" @submit.prevent="submit">
-      <button type="submit" aria-label="Search tasks">
-        <v-icon icon="mdi-magnify" size="23" /></button
+      <ActionButton type="submit" aria-label="Search tasks">
+        <v-icon icon="mdi-magnify" size="23" /></ActionButton
       ><label for="workspace-search" class="sr-only">Search tasks</label
       ><input
         id="workspace-search"

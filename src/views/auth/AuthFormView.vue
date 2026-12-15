@@ -1,4 +1,6 @@
 <script setup>
+import ActionButton from '../../components/common/ActionButton.vue'
+
 import { computed, reactive, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '../../stores/authStore'
@@ -30,6 +32,7 @@ watch(mode, () => {
   auth.error = ''
 })
 async function submit() {
+  if (auth.loading) return
   message.value = ''
   try {
     if (mode.value === 'forgot') {
@@ -94,9 +97,14 @@ function demo(email) {
           maxlength="128"
           :autocomplete="mode === 'login' ? 'current-password' : 'new-password'"
       /></label>
-      <button type="button" class="text-link" :aria-pressed="visible" @click="visible = !visible">
+      <ActionButton
+        type="button"
+        class="text-link"
+        :aria-pressed="visible"
+        @click="visible = !visible"
+      >
         {{ visible ? 'Hide password' : 'Show password' }}
-      </button>
+      </ActionButton>
       <label v-if="mode === 'register' || mode === 'reset'"
         >{{ httpMode ? 'Confirm password' : 'Confirm demonstration password'
         }}<input
@@ -115,7 +123,7 @@ function demo(email) {
     >
     <p v-if="auth.error" role="alert" class="form-error">{{ auth.error }}</p>
     <p v-if="message" role="status">{{ message }}</p>
-    <button class="primary-button" :disabled="auth.loading">
+    <ActionButton :loading="auth.loading" class="primary-button" :disabled="auth.loading">
       {{
         auth.loading
           ? 'Please wait…'
@@ -135,15 +143,15 @@ function demo(email) {
                   ? 'Reset password'
                   : 'Complete simulation'
       }}
-    </button>
+    </ActionButton>
     <RouterLink v-if="!httpMode && mode === 'forgot' && message" to="/reset-password"
       >Continue to demo reset</RouterLink
     >
   </form>
   <div v-if="!httpMode && mode === 'login'" class="demo-accounts">
     <p>Try a demonstration identity:</p>
-    <button @click="demo('user@butlr.test')">Ordinary user</button>
-    <button @click="demo('admin@butlr.test')">Administrator</button>
+    <ActionButton @click="demo('user@butlr.test')">Ordinary user</ActionButton>
+    <ActionButton @click="demo('admin@butlr.test')">Administrator</ActionButton>
   </div>
   <nav class="auth-links">
     <RouterLink to="/login">Sign in</RouterLink><RouterLink to="/register">Register</RouterLink

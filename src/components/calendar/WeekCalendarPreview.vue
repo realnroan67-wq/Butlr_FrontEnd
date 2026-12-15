@@ -1,4 +1,6 @@
 <script setup>
+import ActionButton from '../common/ActionButton.vue'
+
 import { computed, ref } from 'vue'
 import { dayKey } from '../../services/productivityService'
 const props = defineProps({
@@ -36,11 +38,11 @@ function deadlines(key) {
     <div class="panel-title-row">
       <h2 id="preview-calendar-title" aria-live="polite">{{ label }}</h2>
       <div class="calendar-arrows">
-        <button aria-label="Previous week" @click="offset--">
-          <v-icon icon="mdi-chevron-left" size="22" /></button
-        ><button aria-label="Next week" @click="offset++">
+        <ActionButton aria-label="Previous week" @click="offset--">
+          <v-icon icon="mdi-chevron-left" size="22" /></ActionButton
+        ><ActionButton aria-label="Next week" @click="offset++">
           <v-icon icon="mdi-chevron-right" size="22" />
-        </button>
+        </ActionButton>
       </div>
     </div>
     <div class="week-days">

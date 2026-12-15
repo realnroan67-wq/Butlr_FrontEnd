@@ -1,4 +1,6 @@
 <script setup>
+import ActionButton from '../../components/common/ActionButton.vue'
+
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { queryTasks } from '../../services/productivityService'
 import { useRoute } from 'vue-router'
@@ -95,9 +97,14 @@ async function reset() {
       <p class="eyebrow">ONE THING AT A TIME</p>
       <h1>My tasks</h1>
     </div>
-    <button class="primary-button" :disabled="store.loading || !!store.error" @click="open()">
+    <ActionButton
+      :loading="store.loading"
+      class="primary-button"
+      :disabled="store.loading || !!store.error"
+      @click="open()"
+    >
       New task
-    </button>
+    </ActionButton>
   </div>
   <p class="widget-note">
     Your private task workspace. Combine search and filters to focus your day.
@@ -144,23 +151,25 @@ async function reset() {
         <option value="newest">Newest first</option>
       </select></label
     >
-    <button type="button" @click="clearFilters">Clear filters</button>
+    <ActionButton type="button" @click="clearFilters">Clear filters</ActionButton>
   </form>
   <p class="widget-note" role="status">
     {{ visibleTasks.length }} of {{ store.tasks.length }} tasks
   </p>
   <section v-if="store.error && !editing" class="surface storage-error" role="alert">
     <p>{{ store.error }}</p>
-    <button :disabled="store.loading" @click="store.load">Reload tasks</button>
+    <ActionButton :disabled="store.loading" @click="store.load">Reload tasks</ActionButton>
   </section>
   <p v-if="store.loading" role="status">Working…</p>
   <section v-else-if="!store.error && !store.tasks.length" class="surface empty-state">
     <h2>A little less on your mind.</h2>
     <p>Add your first responsibility. Start small; you can update progress as you go.</p>
-    <button class="primary-button" @click="open()">Create your first task</button>
+    <ActionButton :loading="store.loading" class="primary-button" @click="open()"
+      >Create your first task</ActionButton
+    >
   </section>
   <p v-else-if="!visibleTasks.length && !store.error" class="surface">
-    No tasks match these filters. <button @click="clearFilters">Clear filters</button>
+    No tasks match these filters. <ActionButton @click="clearFilters">Clear filters</ActionButton>
   </p>
   <ul v-else class="task-list" aria-label="Your tasks">
     <li v-for="task in visibleTasks" :key="task.id" class="surface task-row">
@@ -182,24 +191,24 @@ async function reset() {
         ><span v-if="task.estimated_minutes">{{ task.estimated_minutes }} minutes estimated</span>
       </div>
       <div class="task-actions">
-        <button
+        <ActionButton
           :disabled="store.loading"
           :aria-label="`${task.status === 'completed' ? 'Reopen' : 'Complete'} ${task.title}`"
           @click="toggle(task)"
         >
-          {{ task.status === 'completed' ? 'Reopen' : 'Complete' }}</button><button
+          {{ task.status === 'completed' ? 'Reopen' : 'Complete' }}</ActionButton><ActionButton
           :disabled="store.loading"
           :aria-label="`Edit ${task.title}`"
           @click="open(task)"
         >
-          Edit</button
-        ><button
+          Edit</ActionButton
+        ><ActionButton
           :disabled="store.loading"
           :aria-label="`Delete ${task.title}`"
           @click="deletion = task"
         >
           Delete
-        </button>
+        </ActionButton>
       </div>
     </li>
   </ul>
@@ -209,8 +218,10 @@ async function reset() {
       Export before resetting damaged data. Reset removes only this account’s task workspace,
       including starter categories, and cannot be undone here. Profile preferences are preserved.
     </p>
-    <button @click="backup">Export task backup</button
-    ><button :disabled="store.loading" @click="resetting = true">Reset task data</button>
+    <ActionButton @click="backup">Export task backup</ActionButton
+    ><ActionButton :disabled="store.loading" @click="resetting = true"
+      >Reset task data</ActionButton
+    >
   </details>
   <ModalDialog
     v-if="editing"
@@ -229,8 +240,15 @@ async function reset() {
     ><p>Delete “{{ deletion.title }}”? This cannot be undone.</p>
     <p v-if="store.error" role="alert" class="form-error">{{ store.error }}</p>
     <div class="dialog-actions">
-      <button :disabled="store.loading" autofocus @click="deletion = null">Keep task</button
-      ><button class="primary-button" :disabled="store.loading" @click="remove">Delete task</button>
+      <ActionButton :disabled="store.loading" autofocus @click="deletion = null"
+        >Keep task</ActionButton
+      ><ActionButton
+        :loading="store.loading"
+        class="primary-button"
+        :disabled="store.loading"
+        @click="remove"
+        >Delete task</ActionButton
+      >
     </div></ModalDialog
   >
   <ModalDialog v-if="resetting" title="Reset task data?" @close="resetting = false"
@@ -239,8 +257,10 @@ async function reset() {
     </p>
     <p v-if="store.error" role="alert">{{ store.error }}</p>
     <div class="dialog-actions">
-      <button autofocus @click="resetting = false">Cancel</button
-      ><button class="primary-button" @click="reset">Reset task data</button>
+      <ActionButton autofocus @click="resetting = false">Cancel</ActionButton
+      ><ActionButton :loading="store.loading" class="primary-button" @click="reset"
+        >Reset task data</ActionButton
+      >
     </div></ModalDialog
   >
 </template>

@@ -1,4 +1,6 @@
 <script setup>
+import ActionButton from '../../components/common/ActionButton.vue'
+
 import { onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '../../stores/authStore'
@@ -8,6 +10,7 @@ const auth = useAuthStore(),
 const message = ref(''),
   busy = ref(false)
 async function resend() {
+  if (busy.value || auth.loading) return
   busy.value = true
   try {
     await auth.run('requestVerification')
@@ -19,6 +22,7 @@ async function resend() {
   }
 }
 async function refresh() {
+  if (auth.loading) return
   try {
     await auth.run('currentUser')
   } catch {
@@ -62,10 +66,12 @@ onMounted(async () => {
       >Continue</RouterLink
     >
     <template v-else
-      ><button class="primary-button" :disabled="busy" @click="resend">
-        Resend verification link</button
-      ><button :disabled="busy" @click="refresh">Check verification</button></template
+      ><ActionButton :loading="busy" class="primary-button" :disabled="busy" @click="resend">
+        Resend verification link</ActionButton
+      ><ActionButton :disabled="busy" @click="refresh">Check verification</ActionButton></template
     >
-    <button @click="auth.run('logout').then(() => router.replace('/login'))">Sign out</button>
+    <ActionButton @click="auth.run('logout').then(() => router.replace('/login'))"
+      >Sign out</ActionButton
+    >
   </div>
 </template>

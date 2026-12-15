@@ -1,0 +1,325 @@
+/* Environmental assets never change semantic status colors or interaction behavior. */
+.environment-root {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  background: var(--color-background);
+  --environment-tone: 250 249 255;
+  --environment-surface: 255 255 255;
+}
+:root[data-theme='dark'] .environment-root,
+.environment-root.environment-dark {
+  --environment-tone: 23 23 34;
+  --environment-surface: 34 34 48;
+}
+.environment-wallpaper,
+.environment-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -2;
+}
+.environment-wallpaper {
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+}
+.environment-overlay {
+  z-index: -1;
+  background: rgb(var(--environment-tone) / var(--environment-overlay, 0.62));
+  opacity: 0;
+}
+.environment-active > .environment-wallpaper,
+.environment-active > .environment-overlay {
+  opacity: 1;
+}
+.environment-viewport > .environment-wallpaper,
+.environment-viewport > .environment-overlay {
+  position: fixed;
+  height: 100dvh;
+}
+.environment-content {
+  position: relative;
+  min-width: 0;
+}
+.environment-root.environment-active .workspace-shell {
+  background: transparent;
+}
+.environment-active
+  :is(.surface, .sidebar, .workspace-header, .briefing-bubble, .profile-card, .hero-actions a) {
+  background: rgb(var(--environment-surface) / 0.96);
+  border-color: var(--color-border);
+}
+.environment-active .assistant-message {
+  background: rgb(var(--environment-surface) / 0.96);
+  padding: 18px;
+  border-radius: var(--radius-card);
+}
+.environment-active .assistant-hero {
+  height: auto;
+  min-height: 320px;
+  margin-bottom: 24px;
+  align-items: center;
+}
+.environment-active .portrait-halo,
+.environment-active .briefing-bubble::before {
+  display: none;
+}
+.environment-active .assistant-portrait .butler-avatar {
+  mask-image: none;
+  object-fit: contain;
+  object-position: center bottom;
+}
+.environment-active .assistant-portrait {
+  align-self: center;
+}
+.environment-solid
+  :is(
+    .surface,
+    .sidebar,
+    .workspace-header,
+    .assistant-message,
+    .briefing-bubble,
+    .profile-card,
+    .hero-actions a
+  ) {
+  background: rgb(var(--environment-surface));
+  backdrop-filter: none;
+}
+.environment-fallback {
+  margin: 0;
+  padding: 10px 24px;
+  background: var(--color-surface);
+  color: var(--color-muted);
+  font-size: 12px;
+}
+.personalization-settings {
+  grid-template-columns: minmax(0, 1fr);
+}
+.personalization-editor {
+  display: grid;
+  gap: 32px;
+  min-width: 0;
+}
+.personalization-editor section {
+  min-width: 0;
+}
+.personalization-editor h2 {
+  margin-bottom: 10px;
+}
+.character-library,
+.background-library {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+.preset-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 2px solid var(--color-border);
+  border-radius: 16px;
+  text-align: left;
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+.preset-card[aria-pressed='true'] {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px var(--color-lavender);
+}
+.preset-card span {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+.preset-card small {
+  font-size: 11px;
+  color: var(--color-primary-strong);
+  margin-top: auto;
+  font-weight: 600;
+}
+.character-library .butler-avatar {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+}
+.background-library img,
+.classic-thumbnail {
+  width: 100%;
+  aspect-ratio: 16/9;
+  height: auto;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.classic-thumbnail {
+  display: block;
+  background: #ece7ff;
+}
+.personalization-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-block: 20px;
+}
+.personalization-fields label {
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+}
+.personalization-fields :is(input:not([type='checkbox']), select) {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  background: var(--color-input);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 12px;
+}
+.personalization-fields .checkbox-label {
+  display: flex;
+  align-items: center;
+  grid-column: 1/-1;
+}
+.personalization-fields input[type='checkbox'] {
+  accent-color: var(--color-primary);
+  width: 18px;
+  height: 18px;
+}
+.environment-preview {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+.environment-preview-scene {
+  display: grid;
+  grid-template-columns: minmax(100px, 1fr) minmax(0, 2fr);
+  padding: 20px;
+  gap: 20px;
+  align-items: center;
+  min-height: 360px;
+}
+.environment-preview-scene > .butler-avatar {
+  width: 100%;
+  height: 340px;
+  object-fit: contain;
+}
+.environment-preview-cards {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.environment-preview-cards .surface {
+  padding: 18px;
+}
+.environment-preview-cards small {
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: var(--color-muted);
+}
+.environment-preview-cards .completion-ring {
+  width: 90px;
+  height: 90px;
+}
+.environment-preview-cards .completion-ring strong {
+  font-size: 23px;
+}
+.environment-preview figcaption {
+  padding: 12px;
+  font-size: 12px;
+  background: var(--color-surface);
+  color: var(--color-muted);
+}
+.auth-personalization {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 1100px;
+}
+.auth-personalization .auth-welcome {
+  display: none;
+}
+.auth-personalization .auth-panel {
+  max-width: none;
+}
+.personalization-onboarding fieldset {
+  border: 0;
+  min-width: 0;
+  display: grid;
+  gap: 24px;
+}
+@media (max-width: 760px) {
+  .character-library,
+  .background-library {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .personalization-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .environment-preview-scene {
+    grid-template-columns: minmax(70px, 1fr) minmax(0, 2fr);
+    padding: 12px;
+    gap: 8px;
+  }
+  .environment-preview-scene > .butler-avatar {
+    height: 240px;
+  }
+  .environment-preview-cards .overview-content {
+    flex-direction: column;
+  }
+  .environment-preview-cards .surface {
+    padding: 12px;
+  }
+  .environment-active .assistant-message {
+    display: contents;
+  }
+  .environment-active .assistant-hero {
+    min-height: 0;
+  }
+  .environment-active .assistant-message > :is(h1, .assistant-introduction) {
+    background: rgb(var(--environment-surface) / 0.96);
+    padding: 8px;
+    border-radius: 12px;
+  }
+}
+
+.environment-light {
+  --environment-tone: 250 249 255 !important;
+  --environment-surface: 255 255 255 !important;
+  --color-background: #faf9ff;
+  --color-surface: #fff;
+  --color-text: #1b163b;
+  --color-muted: #655d80;
+  --color-border: #e7e2f3;
+  --color-primary: #765be8;
+  --color-primary-strong: #5138bc;
+  color: var(--color-text);
+}
+.environment-dark {
+  --color-background: #171722;
+  --color-surface: #222230;
+  --color-text: #f0edf8;
+  --color-muted: #c1bacf;
+  --color-border: #494254;
+  --color-primary: #baa8f3;
+  --color-primary-strong: #d2c1ff;
+  color: var(--color-text);
+}
+
+.environment-wallpaper {
+  z-index: 0;
+}
+.environment-overlay {
+  z-index: 1;
+}
+.environment-content {
+  z-index: 2;
+}
+.environment-fallback {
+  position: relative;
+  z-index: 3;
+}

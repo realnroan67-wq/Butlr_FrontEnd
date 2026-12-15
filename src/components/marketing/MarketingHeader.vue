@@ -1,4 +1,6 @@
 <script setup>
+import ActionButton from '../common/ActionButton.vue'
+
 import BrandLogo from '../layout/BrandLogo.vue'
 import { nextTick, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
@@ -21,7 +23,7 @@ watch(
   <a class="marketing-skip" href="#main-content">Skip to content</a>
   <header class="marketing-header" @keydown.esc="closeMenu">
     <BrandLogo class="marketing-brand" />
-    <button
+    <ActionButton
       ref="menuToggle"
       class="marketing-menu-toggle"
       :aria-expanded="open"
@@ -29,7 +31,7 @@ watch(
       @click="open = !open"
     >
       {{ open ? 'Close menu' : 'Menu' }}<span aria-hidden="true">{{ open ? '−' : '+' }}</span>
-    </button>
+    </ActionButton>
     <nav id="marketing-navigation" :class="{ 'is-open': open }" aria-label="Product navigation">
       <RouterLink to="/#features">Features</RouterLink
       ><RouterLink to="/#how-it-works">How it works</RouterLink

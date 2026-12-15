@@ -58,9 +58,9 @@ describe('dashboard alignment behavior', () => {
     const wrapper = mount(ButlerAvatar, {
       props: { hero: true, src: 'https://invalid.example/avatar.png' },
     })
-    expect(wrapper.get('img').attributes('src')).toBe('/images/butler-hero-v2.png')
+    expect(wrapper.get('img').attributes('src')).toBe('/images/butler-marketing.webp')
     await wrapper.get('img').trigger('error')
-    expect(wrapper.get('img').attributes('src')).toBe('/images/butler.svg')
+    expect(wrapper.get('img').attributes('src')).toBe('/images/butler-marketing.webp')
   })
   it('uses the local day across year rollover and navigates whole weeks', async () => {
     const wrapper = mount(WeekCalendarPreview, {

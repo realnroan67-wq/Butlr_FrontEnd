@@ -66,15 +66,13 @@ describe('avatar validation and fallback', () => {
       ),
     ).rejects.toThrow('4096')
   })
-  it('uses original avatar for remote or broken images and recovers on replacement', async () => {
-    const wrapper = mount(ButlerAvatar, { props: { src: 'https://example.test/image.png' } })
-    expect(wrapper.get('img').attributes('src')).toBe('/images/butler.svg')
-    await wrapper.setProps({ src: pixel })
-    expect(wrapper.get('img').attributes('src')).toBe(pixel)
+  it('ignores legacy image references, resolves presets and falls back after asset errors', async () => {
+    const wrapper = mount(ButlerAvatar, { props: { src: pixel, preset: 'celeste' } })
+    expect(wrapper.get('img').attributes('src')).toBe('/images/characters/celeste.webp')
     await wrapper.get('img').trigger('error')
-    expect(wrapper.get('img').attributes('src')).toBe('/images/butler.svg')
-    await wrapper.setProps({ src: null })
-    expect(wrapper.get('img').attributes('src')).toBe('/images/butler.svg')
+    expect(wrapper.get('img').attributes('src')).toBe('/images/butler-marketing.webp')
+    await wrapper.setProps({ preset: 'arthur' })
+    expect(wrapper.get('img').attributes('src')).toBe('/images/characters/arthur.webp')
   })
 })
 describe('personal preference persistence', () => {
@@ -87,11 +85,10 @@ describe('personal preference persistence', () => {
     await repo.updateProfile({
       name: 'Alex',
       assistant_name: 'Alfred',
-      avatar_reference: pixel,
       theme: 'dark',
       role: 'admin',
     })
-    await repo.updateProfile({ name: 'Alex', assistant_name: 'Alfred', avatar_reference: pixel })
+    await repo.updateProfile({ name: 'Alex', assistant_name: 'Alfred' })
     expect((await repo.currentUser()).theme).toBe('dark')
     expect((await repo.currentUser()).role).toBe('user')
     await repo.logout()
@@ -100,7 +97,7 @@ describe('personal preference persistence', () => {
     await expect(repo.updateProfile({ name: 'Admin' })).rejects.toThrow('ordinary')
     await repo.logout()
     await repo.login(login)
-    expect((await repo.currentUser()).avatar_reference).toBe(pixel)
+    expect((await repo.currentUser()).assistant_name).toBe('Alfred')
   })
   it('rejects invalid preferences and preserves saved profile on storage quota failure', async () => {
     const local = memory(),
@@ -113,7 +110,7 @@ describe('personal preference persistence', () => {
     ).rejects.toThrow('appearance')
     await expect(
       repo.updateProfile({ name: 'X', avatar_reference: 'data:image/svg+xml;base64,PHN2Zy8+' }),
-    ).rejects.toThrow('JPEG')
+    ).rejects.toThrow('uploads')
     local.setItem = () => {
       throw new Error('quota')
     }
@@ -130,7 +127,6 @@ describe('personal preference persistence', () => {
       name: 'Alex',
       assistant_name: 'Alfred',
       theme: 'dark',
-      avatar_reference: pixel,
     })
     const tasks = createTaskRepository(local, () => repo.currentUser())
     await tasks.save({
