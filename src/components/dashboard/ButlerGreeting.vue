@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import ButlerAvatar from '../butler/ButlerAvatar.vue'
 import { greetingAt, foundationBriefing } from '../../services/briefingService'
 const props = defineProps({
+  preview: { type: Boolean, default: false },
   briefing: { type: String, default: null },
   name: { type: String, required: true },
   assistantName: { type: String, required: true },
@@ -17,6 +18,7 @@ const greeting = computed(() => greetingAt(props.now, props.timezone))
     <div class="assistant-portrait">
       <span class="portrait-halo" aria-hidden="true" /><ButlerAvatar
         hero
+        :optimized="preview"
         :name="assistantName"
         :src="avatar"
       />

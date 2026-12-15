@@ -44,26 +44,28 @@ onMounted(async () => {
 })
 </script>
 <template>
-  <h1>{{ auth.user?.email_verified_at ? 'Email verified.' : 'Verify your email.' }}</h1>
-  <p>Your email must be verified before opening your workspace.</p>
-  <p v-if="message" role="status">{{ message }}</p>
-  <p v-if="auth.error" role="alert" class="form-error">{{ auth.error }}</p>
-  <RouterLink
-    v-if="auth.user?.email_verified_at"
-    :to="
-      auth.user.role === 'admin'
-        ? '/admin/dashboard'
-        : auth.user.onboarding_completed
-          ? '/dashboard'
-          : '/onboarding'
-    "
-    class="primary-button"
-    >Continue</RouterLink
-  >
-  <template v-else
-    ><button class="primary-button" :disabled="busy" @click="resend">
-      Resend verification link</button
-    ><button :disabled="busy" @click="refresh">Check verification</button></template
-  >
-  <button @click="auth.run('logout').then(() => router.replace('/login'))">Sign out</button>
+  <div class="auth-status-content">
+    <h1>{{ auth.user?.email_verified_at ? 'Email verified.' : 'Verify your email.' }}</h1>
+    <p>Your email must be verified before opening your workspace.</p>
+    <p v-if="message" role="status">{{ message }}</p>
+    <p v-if="auth.error" role="alert" class="form-error">{{ auth.error }}</p>
+    <RouterLink
+      v-if="auth.user?.email_verified_at"
+      :to="
+        auth.user.role === 'admin'
+          ? '/admin/dashboard'
+          : auth.user.onboarding_completed
+            ? '/dashboard'
+            : '/onboarding'
+      "
+      class="primary-button"
+      >Continue</RouterLink
+    >
+    <template v-else
+      ><button class="primary-button" :disabled="busy" @click="resend">
+        Resend verification link</button
+      ><button :disabled="busy" @click="refresh">Check verification</button></template
+    >
+    <button @click="auth.run('logout').then(() => router.replace('/login'))">Sign out</button>
+  </div>
 </template>

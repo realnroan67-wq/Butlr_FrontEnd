@@ -9,11 +9,27 @@
       "destination": "https://butlr-api-68tu.onrender.com/:path*"
     },
     {
+      "source": "/roadmap",
+      "destination": "/roadmap/index.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy/index.html"
+    },
+    {
+      "source": "/terms",
+      "destination": "/terms/index.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
   ],
   "headers": [
+    {
+      "source": "/(login|register|forgot-password|reset-password|verify-email|onboarding|workspace|dashboard|tasks|categories|calendar|notifications|settings|automations|integrations|unauthorized|admin|privacy|terms)(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
     {
       "source": "/backend/:path*",
       "headers": [

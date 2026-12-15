@@ -1,5 +1,6 @@
 <script setup>
 import { nextTick, ref, watch } from 'vue'
+import BrandLogo from '../components/layout/BrandLogo.vue'
 import AppHeader from '../components/layout/AppHeader.vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '../stores/authStore'
@@ -14,7 +15,6 @@ async function logout() {
   }
 }
 import { navigation } from '../constants/navigation'
-const brandMark = '/images/butlr-mark.svg'
 const mainNavigation = navigation.filter((item) => item.to !== '/settings')
 const menuOpen = ref(false)
 const sidebar = ref(null)
@@ -50,11 +50,7 @@ watch(
       :class="{ 'is-open': menuOpen }"
       aria-label="Workspace navigation"
     >
-      <RouterLink class="brand" to="/dashboard"
-        ><img :src="brandMark" width="44" height="40" alt="" /><span
-          >BUTLR<small>Personal Assistant</small></span
-        ></RouterLink
-      >
+      <BrandLogo to="/dashboard" tagline="Personal Assistant" />
       <nav aria-label="Main navigation">
         <RouterLink v-for="item in mainNavigation" :key="item.to" :to="item.to" class="nav-link">
           <v-icon :icon="item.icon" size="23" aria-hidden="true" />

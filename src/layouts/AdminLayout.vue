@@ -1,4 +1,5 @@
 <script setup>
+import BrandLogo from '../components/layout/BrandLogo.vue'
 import { useAuthStore } from '../stores/authStore'
 import { useRouter } from 'vue-router'
 const auth = useAuthStore()
@@ -15,7 +16,7 @@ async function logout() {
 <template>
   <a href="#admin-content" class="skip-link">Skip to main content</a>
   <header class="app-header admin-header">
-    <strong>BUTLR · Administration</strong>
+    <BrandLogo to="/admin/dashboard" tagline="Administration" />
     <nav aria-label="Administrator navigation">
       <RouterLink to="/admin/dashboard">Overview</RouterLink
       ><RouterLink to="/admin/users">Accounts</RouterLink

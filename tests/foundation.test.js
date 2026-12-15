@@ -25,9 +25,12 @@ describe('foundation contracts', () => {
     expect(wrapper.text()).toContain('PLANNED MODULE')
     expect(wrapper.text()).toContain('Deferred beyond the MVP.')
   })
-  it('resolves dashboard redirects and unknown routes', async () => {
+  it('resolves the public home, workspace redirect and unknown routes', async () => {
     const router = createRouter({ history: createMemoryHistory(), routes })
     await router.push('/')
+    expect(router.currentRoute.value.path).toBe('/')
+    expect(router.currentRoute.value.meta.public).toBe(true)
+    await router.push('/workspace')
     expect(router.currentRoute.value.path).toBe('/dashboard')
     await router.push('/unknown')
     expect(router.currentRoute.value.meta.title).toBe('Page not found')

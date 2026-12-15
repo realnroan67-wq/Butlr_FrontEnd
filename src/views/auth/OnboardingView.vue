@@ -26,7 +26,7 @@ async function finish(skip = false) {
 <template>
   <h1>Make it yours.</h1>
   <p>A name, a face, and a little less to think about.</p>
-  <ButlerAvatar :name="assistant" :src="avatar" />
+  <ButlerAvatar hero optimized :name="assistant" :src="avatar" />
   <form class="auth-form" @submit.prevent="finish()">
     <label>Your display name<input v-model="name" required maxlength="100" /></label>
     <label>Assistant name (optional)<input v-model="assistant" maxlength="60" /></label>

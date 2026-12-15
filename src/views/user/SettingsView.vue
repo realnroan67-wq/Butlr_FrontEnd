@@ -81,7 +81,7 @@ async function reset() {
   <div class="settings-grid">
     <section class="surface">
       <h2>Profile and personal assistant</h2>
-      <ButlerAvatar :name="assistant" :src="avatar" />
+      <ButlerAvatar hero optimized :name="assistant" :src="avatar" />
       <form class="task-form" @submit.prevent="save">
         <fieldset :disabled="saving">
           <label>Display name<input v-model="name" required maxlength="100" /></label>

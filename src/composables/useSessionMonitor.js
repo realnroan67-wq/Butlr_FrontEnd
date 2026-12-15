@@ -7,6 +7,7 @@ export function useSessionMonitor() {
   let pending = false,
     timer
   async function check(event) {
+    if (router.currentRoute.value.meta.public) return
     if (
       event?.type === 'storage' &&
       event.key &&

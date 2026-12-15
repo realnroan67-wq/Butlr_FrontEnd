@@ -446,3 +446,128 @@ footer span {
     padding: 26px;
   }
 }
+
+/* Shared presentation primitives across authentication, workspace and administration. */
+html {
+  background: var(--color-background);
+  scrollbar-gutter: stable;
+}
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  color: var(--color-text);
+}
+.brand-logo img {
+  flex-shrink: 0;
+  object-fit: contain;
+}
+.brand-logo > span {
+  display: block;
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+.brand-logo small {
+  display: block;
+  margin-top: 5px;
+  font-size: 10px;
+  line-height: 1.4;
+  color: var(--color-muted);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.workspace-body {
+  min-width: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+.workspace-body > main {
+  flex: 1;
+}
+.page-heading {
+  min-width: 0;
+  align-items: center;
+  margin-bottom: 24px;
+}
+.page-heading h1 {
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+.page-heading .eyebrow {
+  margin-bottom: 8px;
+}
+.surface {
+  border: 1px solid var(--color-border);
+}
+:is(.task-form, .task-filters, .admin-filters)
+  :is(input:not([type='checkbox']):not([type='color']):not([type='range']), select, textarea) {
+  min-height: var(--control-height);
+  border-radius: var(--radius-control);
+  border-color: var(--color-border);
+  font-size: 14px;
+  padding: 12px 14px;
+}
+:is(.task-form, .auth-form, .task-filters, .admin-filters)
+  :is(input, select, textarea):focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+.admin-main {
+  max-width: 1400px;
+  padding: 32px var(--page-gutter);
+}
+.admin-header {
+  padding: 20px var(--page-gutter);
+  background: var(--color-background);
+}
+.admin-header nav :is(a, button) {
+  padding: 10px 12px;
+  border-radius: var(--radius-control);
+  font-size: 13px;
+}
+.admin-header a.router-link-active {
+  background: var(--color-lavender);
+  text-decoration: none;
+}
+@media (max-width: 760px) {
+  .page-heading {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .page-heading > div {
+    min-width: 0;
+  }
+  .page-heading h1 {
+    font-size: 28px;
+  }
+  .surface {
+    padding: 20px;
+  }
+  .admin-main {
+    padding: 24px 16px;
+  }
+  .admin-header {
+    padding: 16px;
+    gap: 16px;
+  }
+  .admin-header nav {
+    gap: 4px;
+  }
+}
+
+.not-found.surface {
+  width: min(620px, calc(100% - 32px));
+  margin: 10vh auto;
+  padding: clamp(24px, 5vw, 48px);
+}
+.not-found > .brand-logo {
+  margin-bottom: 32px;
+}
+.not-found h1 {
+  letter-spacing: -0.035em;
+}

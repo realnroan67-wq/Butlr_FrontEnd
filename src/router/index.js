@@ -1,6 +1,8 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { httpMode } from '../constants/persistence'
 import { useAuthStore } from '../stores/authStore'
+import { publicRoutes } from './publicRoutes'
+import { applyPageMetadata } from '../utils/pageMetadata'
 
 // Fetch each screen only when visited instead of blocking sign-in on dashboard/admin code.
 const DashboardLayout = () => import('../layouts/DashboardLayout.vue')
@@ -24,6 +26,7 @@ const AccessUnavailableView = () => import('../views/AccessUnavailableView.vue')
 
 // SECURITY: Guards guide navigation; Laravel independently authorizes every HTTP operation.
 export const routes = [
+  ...publicRoutes,
   {
     path: '/auth',
     component: AuthLayout,
@@ -72,22 +75,22 @@ export const routes = [
     meta: { title: 'Access unavailable' },
   },
   {
-    path: '/',
+    path: '/workspace',
     component: DashboardLayout,
     meta: { requiresAuth: true, role: 'user' },
     children: [
       { path: '', redirect: '/dashboard' },
-      { path: 'dashboard', component: DashboardView, meta: { title: 'Dashboard' } },
-      { path: 'tasks', component: TasksView, meta: { title: 'My Tasks' } },
-      { path: 'categories', component: CategoriesView, meta: { title: 'Categories' } },
-      { path: 'calendar', component: CalendarView, meta: { title: 'Calendar' } },
-      { path: 'notifications', component: NotificationsView, meta: { title: 'Notifications' } },
-      { path: 'settings', component: SettingsView, meta: { title: 'Settings' } },
+      { path: '/dashboard', component: DashboardView, meta: { title: 'Dashboard' } },
+      { path: '/tasks', component: TasksView, meta: { title: 'My Tasks' } },
+      { path: '/categories', component: CategoriesView, meta: { title: 'Categories' } },
+      { path: '/calendar', component: CalendarView, meta: { title: 'Calendar' } },
+      { path: '/notifications', component: NotificationsView, meta: { title: 'Notifications' } },
+      { path: '/settings', component: SettingsView, meta: { title: 'Settings' } },
       ...[
         ['automations', 'Automations', 'Authorized workflows are deferred beyond the MVP.'],
         ['integrations', 'Integrations', 'Connected services are deferred beyond the MVP.'],
       ].map(([path, title, description]) => ({
-        path,
+        path: `/${path}`,
         component: ModulePlaceholder,
         meta: { title },
         props: { title, description },
@@ -97,8 +100,18 @@ export const routes = [
   { path: '/:pathMatch(.*)*', component: NotFoundView, meta: { title: 'Page not found' } },
 ]
 
-export const router = createRouter({ history: createWebHistory(), routes })
+export const router = createRouter({
+  history: createWebHistory(),
+  routes,
+  scrollBehavior(to, from, savedPosition) {
+    if (savedPosition) return savedPosition
+    if (to.hash) return { el: to.hash, top: 24 }
+    return to.path !== from.path ? { top: 0 } : false
+  },
+})
 export async function authGuard(to) {
+  // GUARDRAIL: Public pages do not restore a session or read any private workspace.
+  if (to.meta.public) return true
   const auth = useAuthStore()
   try {
     if (httpMode) await auth.ensureSession()
@@ -139,6 +152,4 @@ export async function authGuard(to) {
 }
 // Backend policies remain authoritative.
 router.beforeEach(authGuard)
-router.afterEach((to) => {
-  document.title = `${to.meta.title ?? 'Workspace'} · BUTLR`
-})
+router.afterEach(applyPageMetadata)

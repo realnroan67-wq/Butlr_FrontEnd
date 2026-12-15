@@ -44,7 +44,7 @@
 .admin-filters select {
   background: var(--color-input);
   color: var(--color-text);
-  border-color: var(--color-muted);
+  border-color: var(--color-border);
 }
 .skip-link {
   background: var(--color-surface);

@@ -1,12 +1,18 @@
 :root {
-  --color-background: #f8f7ff;
-  --color-surface: #ffffff;
+  --brand-background: #faf9ff;
+  --brand-surface: #ffffff;
+  --brand-text: #1b163b;
+  --brand-muted: #69627e;
+  --brand-primary: #765be8;
+  --brand-border: #e7e2f3;
+  --color-background: var(--brand-background);
+  --color-surface: var(--brand-surface);
   --color-lavender: #ece7ff;
-  --color-primary: #765be8;
+  --color-primary: var(--brand-primary);
   --color-primary-strong: #5138bc;
-  --color-text: #17103f;
+  --color-text: var(--brand-text);
   --color-muted: #655d80;
-  --color-border: #e8e3f6;
+  --color-border: var(--brand-border);
   --priority-low: #39785b;
   --priority-medium: #81621d;
   --priority-high: #ad552c;
@@ -24,6 +30,8 @@
   --radius-card: 26px;
   --radius-control: 12px;
   --shadow-card: 0 10px 32px rgb(72 48 141 / 4%);
-  --sidebar-width: clamp(230px, 17.4vw, 290px);
+  --sidebar-width: clamp(232px, 18vw, 276px);
+  --page-gutter: clamp(20px, 2.5vw, 40px);
+  --control-height: 46px;
   /* DATA CONTRACT: CSS breakpoints: mobile <= 760px; tablet <= 1100px. */
 }

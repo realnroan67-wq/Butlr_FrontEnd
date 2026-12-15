@@ -3,7 +3,7 @@ import vue from 'eslint-plugin-vue'
 import globals from 'globals'
 
 export default [
-  { ignores: ['dist/**', 'coverage/**'] },
+  { ignores: ['dist/**', 'dist-ssr/**', 'coverage/**'] },
   js.configs.recommended,
   ...vue.configs['flat/recommended'],
   {

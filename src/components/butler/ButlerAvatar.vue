@@ -5,6 +5,7 @@ const props = defineProps({
   name: { type: String, default: 'Butler' },
   src: { type: String, default: null },
   hero: { type: Boolean, default: false },
+  optimized: { type: Boolean, default: false },
 })
 const failed = ref(false)
 watch(
@@ -18,7 +19,11 @@ const fallbackAvatar = '/images/butler.svg'
 // from editable demo metadata. The trusted bundled SVG remains the fallback.
 const source = computed(() => {
   if (failed.value) return fallbackAvatar
-  const original = props.hero ? '/images/butler-hero-v2.png' : fallbackAvatar
+  const original = props.hero
+    ? props.optimized
+      ? '/images/butler-marketing.webp'
+      : '/images/butler-hero-v2.png'
+    : fallbackAvatar
   if (!props.src) return original
   try {
     return validateAvatarReference(props.src)

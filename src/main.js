@@ -17,5 +17,6 @@ import '@fontsource/plus-jakarta-sans/latin-600.css'
 import '@fontsource/plus-jakarta-sans/latin-700.css'
 import '@fontsource/plus-jakarta-sans/latin-800.css'
 import './assets/styles/mockup.css'
+import './assets/styles/marketing.css'
 
 createApp(App).use(createPinia()).use(router).use(vuetify).mount('#app')
