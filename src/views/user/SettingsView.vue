@@ -5,9 +5,13 @@ import { ref, watch } from 'vue'
 import { useAuthStore } from '../../stores/authStore'
 import { useTaskStore } from '../../stores/taskStore'
 import PersonalizationEditor from '../../components/butler/PersonalizationEditor.vue'
+import AssistantPrivacy from '../../components/assistant/AssistantPrivacy.vue'
+import { useConversationStore } from '../../stores/conversationStore'
 import { preferenceSnapshot } from '../../services/personalizationService'
 import ModalDialog from '../../components/common/ModalDialog.vue'
 const auth = useAuthStore(),
+  chat = useConversationStore(),
+  confirmHistory = ref(false),
   tasks = useTaskStore(),
   name = ref(auth.user?.name || ''),
   preferences = ref(preferenceSnapshot(auth.user || {})),
@@ -96,6 +100,10 @@ async function reset() {
           <label>Display name<input v-model="name" required maxlength="100" /></label>
           <p class="widget-note">{{ auth.user?.email }} · Email is read-only here.</p>
           <PersonalizationEditor v-model="preferences" />
+          <AssistantPrivacy v-model="preferences" />
+          <ActionButton type="button" @click="confirmHistory = true"
+            >Delete all conversation history</ActionButton
+          >
           <p class="widget-note">
             Timezone: {{ timezone }} (from your browser). Deadlines use this timezone throughout the
             app.
@@ -122,11 +130,33 @@ async function reset() {
       <hr />
       <h2>About this preview</h2>
       <p class="widget-note">
-        Conversational AI and external integrations are planned. Daily briefings are deterministic;
-        notifications appear while BUTLR is open.
+        AI assistance is optional and subject to provider availability and your preferences.
+        Deterministic briefings remain available; notifications appear while BUTLR is open.
       </p>
     </section>
   </div>
+  <ModalDialog
+    v-if="confirmHistory"
+    title="Delete all conversation history?"
+    :busy="chat.busy"
+    @close="confirmHistory = false"
+    ><p>
+      This permanently deletes your stored conversations here. Provider copies and database backups
+      may remain.
+    </p>
+    <p v-if="chat.error" role="alert">{{ chat.error }}</p>
+    <ActionButton :disabled="chat.busy" @click="confirmHistory = false">Keep history</ActionButton
+    ><ActionButton
+      :loading="chat.busy"
+      @click="
+        async () => {
+          await chat.remove(true)
+          if (!chat.error) confirmHistory = false
+        }
+      "
+      >Delete my history</ActionButton
+    ></ModalDialog
+  >
   <ModalDialog
     v-if="confirmReset"
     title="Reset your task workspace?"

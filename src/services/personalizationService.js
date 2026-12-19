@@ -10,6 +10,9 @@ export const preferenceDefaults = Object.freeze({
   contrast_overlay: 'balanced',
   reduced_transparency: false,
   theme: 'light',
+  ai_enabled: false,
+  ai_briefings_enabled: false,
+  ai_context_enabled: false,
 })
 export const personalities = ['professional', 'supportive', 'analytical', 'friendly']
 export const communicationStyles = ['formal', 'friendly', 'concise']
@@ -27,6 +30,8 @@ export function preferenceSnapshot(user = {}) {
   for (const [key, choices] of Object.entries(preferenceChoices))
     if (!choices.includes(result[key])) result[key] = preferenceDefaults[key]
   result.reduced_transparency = result.reduced_transparency === true
+  for (const key of ['ai_enabled', 'ai_briefings_enabled', 'ai_context_enabled'])
+    result[key] = result[key] === true
   result.assistant_name =
     typeof result.assistant_name === 'string' && result.assistant_name.trim()
       ? result.assistant_name
@@ -47,6 +52,9 @@ export function validatePreferencePatch(input) {
   for (const [key, choices] of Object.entries(preferenceChoices))
     if (key in patch && !choices.includes(patch[key]))
       throw new Error('Choose a valid appearance or assistant preference.')
+  for (const key of ['ai_enabled', 'ai_briefings_enabled', 'ai_context_enabled'])
+    if (key in patch && typeof patch[key] !== 'boolean')
+      throw new Error('Choose a valid AI preference.')
   if ('reduced_transparency' in patch && typeof patch.reduced_transparency !== 'boolean')
     throw new Error('Choose a valid transparency preference.')
   if ('assistant_name' in patch) {

@@ -392,7 +392,7 @@
   flex-wrap: wrap;
   gap: 10px;
 }
-.hero-actions a {
+.hero-actions :is(a, button) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -410,7 +410,7 @@
 .hero-actions .v-icon {
   color: var(--color-primary-strong);
 }
-.hero-actions a:hover {
+.hero-actions :is(a, button):hover {
   background: var(--color-lavender);
 }
 .panel-title-row {
@@ -841,7 +841,7 @@
 :root[data-theme='dark'] .icon-button,
 :root[data-theme='dark'] .mockup-dashboard .surface,
 :root[data-theme='dark'] .briefing-bubble,
-:root[data-theme='dark'] .hero-actions a {
+:root[data-theme='dark'] .hero-actions :is(a, button) {
   background: var(--color-surface);
   border-color: var(--color-border);
   color: var(--color-text);
@@ -904,7 +904,7 @@
   .hero-actions {
     gap: 7px;
   }
-  .hero-actions a {
+  .hero-actions :is(a, button) {
     font-size: 12px;
     padding: 10px 12px;
   }
@@ -1044,12 +1044,12 @@
   .assistant-message h1 {
     font-size: 26px;
   }
-  .hero-actions a {
+  .hero-actions :is(a, button) {
     font-size: 11px;
     padding: 8px 11px;
     min-height: 38px;
   }
-  .hero-actions a .v-icon {
+  .hero-actions :is(a, button) .v-icon {
     font-size: 18px !important;
   }
   .briefing-bubble {
@@ -1169,14 +1169,14 @@
     grid-column: 1/-1;
     gap: 8px;
   }
-  .hero-actions a {
+  .hero-actions :is(a, button) {
     flex: 1;
     font-size: 11px;
     padding: 10px 9px;
     gap: 5px;
     min-height: 42px;
   }
-  .hero-actions a .v-icon {
+  .hero-actions :is(a, button) .v-icon {
     font-size: 18px !important;
   }
   .dashboard-rail {
@@ -1285,7 +1285,7 @@
   .hero-actions {
     gap: 8px;
   }
-  .hero-actions a {
+  .hero-actions :is(a, button) {
     font-size: 12px;
     padding: 10px;
     gap: 6px;

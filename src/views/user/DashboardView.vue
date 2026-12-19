@@ -1,7 +1,7 @@
 <script setup>
 import ActionButton from '../../components/common/ActionButton.vue'
 
-import { computed, onMounted } from 'vue'
+import { computed, onMounted, onUnmounted, watch } from 'vue'
 import { storeToRefs } from 'pinia'
 import ButlerGreeting from '../../components/dashboard/ButlerGreeting.vue'
 import DailyOverview from '../../components/dashboard/DailyOverview.vue'
@@ -11,6 +11,10 @@ import WeekCalendarPreview from '../../components/calendar/WeekCalendarPreview.v
 import { useWorkspaceStore } from '../../stores/workspaceStore'
 import { useWorkspaceClock } from '../../composables/useWorkspaceClock'
 import { useTaskStore } from '../../stores/taskStore'
+import { useAssistantStore } from '../../stores/assistantStore'
+import { useAuthStore } from '../../stores/authStore'
+import { useConversationStore } from '../../stores/conversationStore'
+import ButlerChatDrawer from '../../components/assistant/ButlerChatDrawer.vue'
 import {
   browserTimezone,
   summarize,
@@ -19,6 +23,9 @@ import {
 } from '../../services/productivityService'
 const { displayName, assistantName, assistantPreset, avatar } = storeToRefs(useWorkspaceStore())
 const store = useTaskStore(),
+  assistant = useAssistantStore(),
+  auth = useAuthStore(),
+  chat = useConversationStore(),
   now = useWorkspaceClock(),
   timezone = browserTimezone()
 const stats = computed(() =>
@@ -37,6 +44,28 @@ const upcoming = computed(() =>
   ).slice(0, 3),
 )
 onMounted(store.load)
+let briefingTimer
+watch(
+  () =>
+    JSON.stringify([
+      store.loading,
+      store.error,
+      store.tasks,
+      now.value.toLocaleDateString('en-CA', { timeZone: timezone }),
+      auth.user,
+    ]),
+  () => {
+    clearTimeout(briefingTimer)
+    assistant.invalidate()
+    if (!store.loading && !store.error)
+      briefingTimer = setTimeout(() => assistant.load(timezone), 250)
+  },
+  { immediate: true, flush: 'sync' },
+)
+onUnmounted(() => {
+  clearTimeout(briefingTimer)
+  assistant.invalidate()
+})
 async function toggle(task) {
   await store.mutate(
     'save',
@@ -53,6 +82,8 @@ async function toggle(task) {
     <p v-if="store.loading" role="status" class="sr-only">Loading your workspace…</p>
     <div class="dashboard-center">
       <ButlerGreeting
+        interactive
+        :suggested-action="assistant.briefing?.suggested_action"
         :name="displayName"
         :assistant-name="assistantName"
         :preset="assistantPreset"
@@ -61,9 +92,12 @@ async function toggle(task) {
         :timezone="timezone"
         :briefing="
           stats
-            ? taskBriefing(store.tasks, now, timezone)
+            ? assistant.briefing?.briefing || taskBriefing(store.tasks, now, timezone)
             : 'Your briefing will appear once your task data loads.'
         "
+        :briefing-loading="assistant.loading"
+        :briefing-source="assistant.briefing?.source || 'deterministic'"
+        @talk="chat.show"
       /><DashboardTaskList
         :tasks="visibleTasks"
         :categories="store.categories"
@@ -80,5 +114,6 @@ async function toggle(task) {
         :timezone="timezone"
       /><UpcomingResponsibilities :tasks="upcoming" :available="!!stats" />
     </aside>
+    <ButlerChatDrawer />
   </div>
 </template>

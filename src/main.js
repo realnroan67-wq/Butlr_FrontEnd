@@ -22,3 +22,4 @@ import './assets/styles/marketing.css'
 createApp(App).use(createPinia()).use(router).use(vuetify).mount('#app')
 
 import './assets/styles/personalization.css'
+import './assets/styles/assistant.css'

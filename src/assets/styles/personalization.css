@@ -48,7 +48,7 @@
   background: transparent;
 }
 .environment-active
-  :is(.surface, .sidebar, .workspace-header, .briefing-bubble, .profile-card, .hero-actions a) {
+  :is(.surface, .sidebar, .workspace-header, .briefing-bubble, .profile-card, .hero-actions :is(a, button)) {
   background: rgb(var(--environment-surface) / 0.96);
   border-color: var(--color-border);
 }
@@ -83,7 +83,7 @@
     .assistant-message,
     .briefing-bubble,
     .profile-card,
-    .hero-actions a
+    .hero-actions :is(a, button)
   ) {
   background: rgb(var(--environment-surface));
   backdrop-filter: none;

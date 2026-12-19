@@ -97,8 +97,8 @@ function restoreAssistant() {
         >
       </div>
       <p class="widget-note">
-        Personality and communication preferences are for the future AI assistant. Conversation is
-        not available yet.
+        These preferences shape optional AI replies when assistance is enabled. Your selections
+        remain independent of the assistant’s appearance.
       </p>
       <ActionButton
         type="button"
